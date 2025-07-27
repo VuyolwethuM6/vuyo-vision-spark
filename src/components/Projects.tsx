@@ -1,0 +1,249 @@
+import { useState } from 'react';
+import { ExternalLink, Github, ArrowRight, Building2, GraduationCap, ShoppingCart, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+
+const Projects = () => {
+  const [filter, setFilter] = useState('all');
+
+  const projects = [
+    {
+      id: 1,
+      title: "VMH Capital",
+      category: "holding",
+      icon: Building2,
+      description: "Strategic holding company focused on African innovation and technology development",
+      longDescription: "VMH Capital serves as the umbrella organization for multiple tech ventures across Africa. Our focus is on identifying, developing, and scaling innovative solutions that address real African challenges while building sustainable business models.",
+      tech: ["Strategic Planning", "Investment", "Business Development", "African Markets"],
+      status: "Active",
+      link: "#",
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop",
+      highlights: [
+        "Multi-venture holding structure",
+        "Focus on African market solutions",
+        "Sustainable business model development",
+        "Strategic investment planning"
+      ]
+    },
+    {
+      id: 2,
+      title: "VTS Studio",
+      category: "edtech",
+      icon: GraduationCap,
+      description: "Educational technology platform for skills development and online learning",
+      longDescription: "VTS Studio is an innovative EdTech platform designed to bridge the skills gap in African markets. We provide comprehensive learning experiences that combine traditional education with practical, industry-relevant skills training.",
+      tech: ["React", "Node.js", "MongoDB", "Video Streaming", "LMS"],
+      status: "Development",
+      link: "#",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop",
+      highlights: [
+        "Interactive learning modules",
+        "Skills assessment tools",
+        "Industry certification pathways",
+        "Community learning features"
+      ]
+    },
+    {
+      id: 3,
+      title: "VM Essentials",
+      category: "ecommerce",
+      icon: ShoppingCart,
+      description: "E-commerce platform specializing in essential products and services",
+      longDescription: "VM Essentials is a comprehensive e-commerce solution focused on providing essential products and services to African communities. The platform emphasizes accessibility, affordability, and local sourcing.",
+      tech: ["Shopify", "React", "Payment Integration", "Inventory Management"],
+      status: "Planning",
+      link: "#",
+      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+      highlights: [
+        "Local product sourcing",
+        "Mobile-first design",
+        "Multiple payment options",
+        "Community marketplace features"
+      ]
+    },
+    {
+      id: 4,
+      title: "GigEasy",
+      category: "platform",
+      icon: Users,
+      description: "Marketplace platform connecting freelancers with opportunities across Africa",
+      longDescription: "GigEasy is revolutionizing the gig economy in Africa by creating a trusted platform where skilled professionals can connect with clients. Our focus is on building long-term relationships and ensuring fair compensation for all parties.",
+      tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
+      status: "Concept",
+      link: "#",
+      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
+      highlights: [
+        "Skills-based matching",
+        "Secure payment system",
+        "Rating and review system",
+        "Mobile-optimized platform"
+      ]
+    }
+  ];
+
+  const categories = [
+    { id: 'all', label: 'All Projects' },
+    { id: 'holding', label: 'Holding Company' },
+    { id: 'edtech', label: 'EdTech' },
+    { id: 'ecommerce', label: 'E-commerce' },
+    { id: 'platform', label: 'Platforms' }
+  ];
+
+  const filteredProjects = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+  return (
+    <section id="projects" className="py-24 relative">
+      <div className="container mx-auto px-6">
+        <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
+          <div className="text-center mb-16 fade-in-up">
+            <div className="inline-flex items-center space-x-2 glass-card px-4 py-2 rounded-full mb-6">
+              <div className="w-2 h-2 bg-secondary rounded-full animate-pulse" />
+              <span className="text-sm font-medium text-muted-foreground">Projects & Ventures</span>
+            </div>
+            
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Building the <span className="gradient-text">Future</span>
+            </h2>
+            
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              Innovative projects and ventures that are transforming industries and 
+              creating opportunities across the African continent.
+            </p>
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12 fade-in-up stagger-1">
+            {categories.map((category) => (
+              <Button
+                key={category.id}
+                variant={filter === category.id ? "default" : "outline"}
+                size="sm"
+                onClick={() => setFilter(category.id)}
+                className={`transition-all duration-300 ${
+                  filter === category.id 
+                    ? 'btn-gradient text-white' 
+                    : 'border-border/50 hover:border-primary/50'
+                }`}
+              >
+                {category.label}
+              </Button>
+            ))}
+          </div>
+
+          {/* Projects Grid */}
+          <div className="grid md:grid-cols-2 gap-8">
+            {filteredProjects.map((project, index) => (
+              <div
+                key={project.id}
+                className={`glass-card p-6 rounded-2xl hover-lift fade-in-up stagger-${index + 1}`}
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                      <project.icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold">{project.title}</h3>
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        project.status === 'Active' ? 'bg-green-500/20 text-green-400' :
+                        project.status === 'Development' ? 'bg-blue-500/20 text-blue-400' :
+                        project.status === 'Planning' ? 'bg-yellow-500/20 text-yellow-400' :
+                        'bg-purple-500/20 text-purple-400'
+                      }`}>
+                        {project.status}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.tech.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs px-3 py-1 bg-muted/50 rounded-full text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.tech.length > 3 && (
+                    <span className="text-xs px-3 py-1 bg-muted/50 rounded-full text-muted-foreground">
+                      +{project.tech.length - 3} more
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="ghost" size="sm" className="text-primary hover:text-primary-glow">
+                        Learn More
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl glass-card border-border/20">
+                      <DialogHeader>
+                        <DialogTitle className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                            <project.icon className="w-4 h-4 text-white" />
+                          </div>
+                          <span>{project.title}</span>
+                        </DialogTitle>
+                        <DialogDescription className="text-left pt-4">
+                          {project.longDescription}
+                        </DialogDescription>
+                      </DialogHeader>
+                      
+                      <div className="space-y-6 pt-4">
+                        <div>
+                          <h4 className="font-semibold mb-3">Key Highlights</h4>
+                          <ul className="space-y-2">
+                            {project.highlights.map((highlight, i) => (
+                              <li key={i} className="flex items-center text-sm text-muted-foreground">
+                                <div className="w-1.5 h-1.5 bg-primary rounded-full mr-3" />
+                                {highlight}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold mb-3">Technologies</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {project.tech.map((tech) => (
+                              <span
+                                key={tech}
+                                className="text-xs px-3 py-1 bg-muted/50 rounded-full text-muted-foreground"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+
+                  <div className="flex space-x-2">
+                    <Button variant="ghost" size="sm" className="p-2">
+                      <ExternalLink className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm" className="p-2">
+                      <Github className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
