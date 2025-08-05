@@ -85,8 +85,8 @@ const Navigation = () => {
         {/* Mobile Navigation - Full Screen Overlay */}
         {isOpen && (
           <div className="fixed inset-0 z-40 md:hidden">
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setIsOpen(false)} />
-            <div className="relative z-50 flex flex-col h-full">
+            <div className="absolute inset-0 bg-background/95 backdrop-blur-lg" onClick={() => setIsOpen(false)} />
+            <div className="relative z-50 flex flex-col h-full bg-background/90 backdrop-blur-md">
               {/* Header with close button */}
               <div className="flex justify-between items-center p-6 border-b border-border/20">
                 <div className="text-xl font-bold gradient-text">VM</div>
