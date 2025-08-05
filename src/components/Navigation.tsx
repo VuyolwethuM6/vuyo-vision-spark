@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Navigation = () => {
@@ -53,7 +53,7 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
+            {navItems.slice(0, -1).map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
@@ -69,6 +69,17 @@ const Navigation = () => {
                 )}
               </button>
             ))}
+            
+            {/* Special Contact Button */}
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-2 border-primary/30 hover:border-primary text-primary hover:bg-primary hover:text-primary-foreground px-4 py-2 text-sm font-medium transition-all duration-300 shadow-lg hover:shadow-primary/25"
+              onClick={() => scrollToSection('contact')}
+            >
+              <Heart className="mr-1.5 h-4 w-4" />
+              Let's Connect
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -103,7 +114,7 @@ const Navigation = () => {
               {/* Navigation Items */}
               <div className="flex-1 flex flex-col justify-center px-6">
                 <div className="space-y-4">
-                  {navItems.map((item, index) => (
+                  {navItems.slice(0, -1).map((item, index) => (
                     <button
                       key={item.id}
                       onClick={() => scrollToSection(item.id)}
@@ -117,6 +128,18 @@ const Navigation = () => {
                       {item.label}
                     </button>
                   ))}
+                  
+                  {/* Special Contact Button for Mobile */}
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="w-full border-2 border-primary/30 hover:border-primary text-primary hover:bg-primary hover:text-primary-foreground py-3 px-4 text-base font-medium transition-all duration-300 shadow-lg hover:shadow-primary/25 mt-6"
+                    onClick={() => scrollToSection('contact')}
+                    style={{ animationDelay: `${(navItems.length - 1) * 50}ms` }}
+                  >
+                    <Heart className="mr-2 h-5 w-5" />
+                    Let's Connect
+                  </Button>
                 </div>
               </div>
             </div>
