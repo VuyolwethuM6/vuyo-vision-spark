@@ -1,4 +1,4 @@
-import { ChevronDown, Download, Mail } from 'lucide-react';
+import { ChevronDown, Download, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import portraitImage from '@/assets/vuyolwethu-portrait.jpg';
 
@@ -63,13 +63,13 @@ const Hero = () => {
 
               <div className="flex justify-center lg:justify-start fade-in-up stagger-4">
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="lg"
-                  className="text-muted-foreground hover:text-primary"
+                  className="border-2 border-primary/30 hover:border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg font-medium transition-all duration-300 shadow-lg hover:shadow-primary/25"
                   onClick={() => scrollToSection('contact')}
                 >
-                  <Mail className="mr-2 h-5 w-5" />
-                  Get in Touch
+                  <Heart className="mr-2 h-5 w-5" />
+                  Let's Connect
                 </Button>
               </div>
             </div>
