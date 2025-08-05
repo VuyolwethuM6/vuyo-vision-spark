@@ -107,10 +107,10 @@ const Navigation = () => {
                     <button
                       key={item.id}
                       onClick={() => scrollToSection(item.id)}
-                      className={`w-full text-left py-3 px-4 text-base font-medium transition-all duration-300 rounded-xl ${
+                      className={`w-full text-left py-3 px-4 text-base font-medium transition-all duration-300 rounded-xl bg-background ${
                         activeSection === item.id
-                          ? 'text-primary bg-primary/10 glass-card'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/20'
+                          ? 'text-primary border border-primary/20'
+                          : 'text-muted-foreground hover:text-foreground hover:border hover:border-border/20'
                       }`}
                       style={{ animationDelay: `${index * 50}ms` }}
                     >
