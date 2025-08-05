@@ -82,23 +82,26 @@ const Navigation = () => {
           </Button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation - Full Screen Overlay */}
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-border/20">
-            <div className="flex flex-col space-y-2 mt-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`text-left px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${
-                    activeSection === item.id
-                      ? 'text-primary bg-primary/10'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          <div className="fixed inset-0 z-50 md:hidden bg-background/95 backdrop-blur-md">
+            <div className="flex flex-col items-center justify-center min-h-screen p-6">
+              <div className="w-full max-w-sm space-y-6">
+                {navItems.map((item, index) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`w-full text-center py-4 px-6 text-lg font-medium transition-all duration-300 rounded-2xl ${
+                      activeSection === item.id
+                        ? 'text-primary bg-primary/20 glass-card'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/20 glass-card'
+                    }`}
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
