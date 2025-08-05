@@ -11,7 +11,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-24">
       {/* Animated Background Blobs */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="blob absolute top-20 left-20 w-64 h-64 animate-float" />
@@ -21,28 +21,28 @@ const Hero = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left Column - Text Content */}
-            <div className="text-center lg:text-left space-y-8">
-              <div className="space-y-4 fade-in-up">
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
+            <div className="text-center lg:text-left space-y-6 lg:space-y-8 order-2 lg:order-1">
+              <div className="space-y-3 lg:space-y-4 fade-in-up">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
                   <span className="block">Vuyolwethu</span>
                   <span className="block gradient-text">Mabhuleka</span>
                 </h1>
                 
-                <div className="text-lg md:text-xl text-muted-foreground space-y-2 stagger-1">
+                <div className="text-base sm:text-lg md:text-xl text-muted-foreground space-y-1 lg:space-y-2 stagger-1">
                   <p className="font-medium">Founder | Systems Architect</p>
                   <p>Recruitment Technologist | Tutor</p>
                 </div>
               </div>
 
               <div className="fade-in-up stagger-2">
-                <blockquote className="text-xl md:text-2xl font-light leading-relaxed text-foreground/90 italic">
+                <blockquote className="text-lg sm:text-xl md:text-2xl font-light leading-relaxed text-foreground/90 italic px-2 lg:px-0">
                   "Building a legacy of empowerment, innovation, and transformation across Africa."
                 </blockquote>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start fade-in-up stagger-3">
+              <div className="flex flex-col sm:flex-row gap-3 lg:gap-4 justify-center lg:justify-start fade-in-up stagger-3">
                 <Button 
                   size="lg" 
                   className="btn-gradient text-white px-8 py-3 text-lg font-medium"
@@ -75,13 +75,13 @@ const Hero = () => {
             </div>
 
             {/* Right Column - Portrait */}
-            <div className="flex justify-center lg:justify-end fade-in-up stagger-2">
+            <div className="flex justify-center lg:justify-end fade-in-up stagger-2 order-1 lg:order-2 mb-6 lg:mb-0">
               <div className="relative">
                 <div className="glass-card p-2 rounded-3xl hover-lift">
                   <img
                     src={portraitImage}
                     alt="Vuyolwethu Mabhuleka"
-                    className="w-80 h-80 md:w-96 md:h-96 object-cover rounded-2xl"
+                    className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-2xl"
                   />
                 </div>
                 
