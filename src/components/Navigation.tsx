@@ -84,23 +84,40 @@ const Navigation = () => {
 
         {/* Mobile Navigation - Full Screen Overlay */}
         {isOpen && (
-          <div className="fixed inset-0 z-50 md:hidden bg-background/95 backdrop-blur-md">
-            <div className="flex flex-col items-center justify-center min-h-screen p-6">
-              <div className="w-full max-w-sm space-y-6">
-                {navItems.map((item, index) => (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`w-full text-center py-4 px-6 text-lg font-medium transition-all duration-300 rounded-2xl ${
-                      activeSection === item.id
-                        ? 'text-primary bg-primary/20 glass-card'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/20 glass-card'
-                    }`}
-                    style={{ animationDelay: `${index * 100}ms` }}
-                  >
-                    {item.label}
-                  </button>
-                ))}
+          <div className="fixed inset-0 z-40 md:hidden">
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setIsOpen(false)} />
+            <div className="relative z-50 flex flex-col h-full">
+              {/* Header with close button */}
+              <div className="flex justify-between items-center p-6 border-b border-border/20">
+                <div className="text-xl font-bold gradient-text">VM</div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsOpen(false)}
+                  className="h-8 w-8 p-0"
+                >
+                  <X size={20} />
+                </Button>
+              </div>
+              
+              {/* Navigation Items */}
+              <div className="flex-1 flex flex-col justify-center px-6">
+                <div className="space-y-4">
+                  {navItems.map((item, index) => (
+                    <button
+                      key={item.id}
+                      onClick={() => scrollToSection(item.id)}
+                      className={`w-full text-left py-3 px-4 text-base font-medium transition-all duration-300 rounded-xl ${
+                        activeSection === item.id
+                          ? 'text-primary bg-primary/10 glass-card'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/20'
+                      }`}
+                      style={{ animationDelay: `${index * 50}ms` }}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
