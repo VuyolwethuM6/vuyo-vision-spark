@@ -69,11 +69,11 @@ const Contact = () => {
     // Simulate form submission
     setTimeout(() => {
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you within 24 hours.",
+        variant: "destructive",
+        title: "Backend functionality not yet implemented",
+        description: "The form submission feature is currently in development. Please contact me directly via email or WhatsApp for now.",
       });
       
-      setFormData({ name: '', email: '', subject: '', message: '' });
       setIsSubmitting(false);
     }, 1500);
   };
