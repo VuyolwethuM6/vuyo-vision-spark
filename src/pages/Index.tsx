@@ -8,8 +8,11 @@ import Experience from '@/components/Experience';
 import Vision from '@/components/Vision';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Loader, { useLoader } from '@/components/Loader';
 
 const Index = () => {
+  const showLoader = useLoader();
+
   useEffect(() => {
     // Initialize scroll animations
     const elements = document.querySelectorAll('.fade-in-up');
@@ -29,6 +32,10 @@ const Index = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  if (showLoader) {
+    return <Loader />;
+  }
 
   return (
     <div className="min-h-screen">
