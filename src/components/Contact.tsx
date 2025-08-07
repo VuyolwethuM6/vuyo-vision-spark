@@ -80,6 +80,7 @@ const Contact = () => {
         toast({
           title: "Message received locally!",
           description: "Your form data has been captured. I'll implement the backend soon. For now, please reach out via the contact methods above.",
+          className: "border-green-500/50 bg-green-500/10 text-green-700 dark:text-green-400"
         });
         
         setFormData({ name: '', email: '', subject: '', message: '' });
