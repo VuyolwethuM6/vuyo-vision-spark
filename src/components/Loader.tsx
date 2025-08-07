@@ -73,18 +73,24 @@ const Loader = () => {
   );
 };
 
-// Hook to manage loader visibility
+// Hook to manage loader visibility - simplified to ensure it works
 export const useLoader = () => {
   const [showLoader, setShowLoader] = useState(true);
 
   useEffect(() => {
+    console.log('Loader hook initialized');
     const timer = setTimeout(() => {
+      console.log('Setting showLoader to false');
       setShowLoader(false);
-    }, 2500); // Show loader for 2.5 seconds
+    }, 2000); // Show loader for 2 seconds
 
-    return () => clearTimeout(timer);
+    return () => {
+      console.log('Cleaning up loader timer');
+      clearTimeout(timer);
+    };
   }, []);
 
+  console.log('showLoader:', showLoader);
   return showLoader;
 };
 
