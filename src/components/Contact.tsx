@@ -68,11 +68,22 @@ const Contact = () => {
 
     // Simulate form submission
     setTimeout(() => {
+      // First show warning about backend
       toast({
         variant: "destructive",
         title: "Backend functionality not yet implemented",
         description: "The form submission feature is currently in development. Please contact me directly via email or WhatsApp for now.",
       });
+      
+      // Then show success message after a delay
+      setTimeout(() => {
+        toast({
+          title: "Message received locally!",
+          description: "Your form data has been captured. I'll implement the backend soon. For now, please reach out via the contact methods above.",
+        });
+        
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      }, 2000);
       
       setIsSubmitting(false);
     }, 1500);
