@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-
 const Loader = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
@@ -71,27 +69,6 @@ const Loader = () => {
       </div>
     </div>
   );
-};
-
-// Hook to manage loader visibility - simplified to ensure it works
-export const useLoader = () => {
-  const [showLoader, setShowLoader] = useState(true);
-
-  useEffect(() => {
-    console.log('Loader hook initialized');
-    const timer = setTimeout(() => {
-      console.log('Setting showLoader to false');
-      setShowLoader(false);
-    }, 2000); // Show loader for 2 seconds
-
-    return () => {
-      console.log('Cleaning up loader timer');
-      clearTimeout(timer);
-    };
-  }, []);
-
-  console.log('showLoader:', showLoader);
-  return showLoader;
 };
 
 export default Loader;

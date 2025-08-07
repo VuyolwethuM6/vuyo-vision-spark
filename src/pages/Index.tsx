@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -8,10 +8,10 @@ import Experience from '@/components/Experience';
 import Vision from '@/components/Vision';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import Loader, { useLoader } from '@/components/Loader';
+import Loader from '@/components/Loader';
 
 const Index = () => {
-  const showLoader = useLoader();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Initialize scroll animations
@@ -30,10 +30,18 @@ const Index = () => {
 
     elements.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    // Set loading to false after 2 seconds
+    const loadingTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(loadingTimer);
+    };
   }, []);
 
-  if (showLoader) {
+  if (isLoading) {
     return <Loader />;
   }
 
