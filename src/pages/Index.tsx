@@ -14,29 +14,41 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Initialize scroll animations
-    const elements = document.querySelectorAll('.fade-in-up');
-    
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-
-    // Set loading to false after 2 seconds
-    const loadingTimer = setTimeout(() => {
+    // Always start the loading timer first so content appears even if animations fail
+    const loadingTimer = window.setTimeout(() => {
       setIsLoading(false);
     }, 2000);
 
+    try {
+      // Initialize scroll animations (feature-detected)
+      const elements = document.querySelectorAll('.fade-in-up');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('animate');
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+
+        return () => {
+          observer.disconnect();
+          clearTimeout(loadingTimer);
+        };
+      }
+    } catch (err) {
+      // Fail silently: animations are optional
+      console.warn('Scroll animations init failed:', err);
+    }
+
+    // Cleanup when IntersectionObserver isn't supported
     return () => {
-      observer.disconnect();
       clearTimeout(loadingTimer);
     };
   }, []);
