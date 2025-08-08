@@ -92,6 +92,16 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Hide native cursor globally when our custom cursor is active,
+     but keep I-beam in editable fields for usability */
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable="true"] {
+    cursor: text;
+  }
 }
 
 @layer components {
