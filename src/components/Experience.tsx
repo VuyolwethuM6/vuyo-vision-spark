@@ -1,5 +1,9 @@
 import { Calendar, MapPin, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { Card, CardContent } from '@/components/ui/card';
+import portrait from '@/assets/vuyolwethu-portrait.jpg';
+import vmLogo from '@/assets/vm-logo.png';
 
 const Experience = () => {
   const experiences = [
@@ -218,6 +222,46 @@ const Experience = () => {
             <div className="glass-card p-6 rounded-2xl text-center">
               <div className="text-3xl font-bold gradient-text mb-2">100+</div>
               <div className="text-sm text-muted-foreground">Students Mentored</div>
+            </div>
+          </div>
+
+          {/* Key Moments Gallery */}
+          <div className="mt-16 fade-in-up">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold mb-4">Key Moments</h3>
+              <p className="text-muted-foreground">A snapshot of meaningful milestones in my professional journey.</p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="overflow-hidden hover-scale">
+                <AspectRatio ratio={4/3}>
+                  <img src={portrait} alt="Professional portrait" className="h-full w-full object-cover" loading="lazy" />
+                </AspectRatio>
+                <CardContent className="pt-4">
+                  <p className="text-sm font-medium">Mentoring & Community</p>
+                  <p className="text-xs text-muted-foreground">Guiding students and junior developers (2020–Present)</p>
+                </CardContent>
+              </Card>
+
+              <Card className="overflow-hidden hover-scale">
+                <AspectRatio ratio={16/9}>
+                  <img src={vmLogo} alt="VM brand milestone" className="h-full w-full object-contain bg-muted/30" loading="lazy" />
+                </AspectRatio>
+                <CardContent className="pt-4">
+                  <p className="text-sm font-medium">Brand & Product Launches</p>
+                  <p className="text-xs text-muted-foreground">Delivering products from concept to launch</p>
+                </CardContent>
+              </Card>
+
+              <Card className="overflow-hidden hover-scale">
+                <AspectRatio ratio={16/9}>
+                  <img src="/placeholder.svg" alt="Conference or workshop session" className="h-full w-full object-cover" loading="lazy" />
+                </AspectRatio>
+                <CardContent className="pt-4">
+                  <p className="text-sm font-medium">Workshops & Continuous Learning</p>
+                  <p className="text-xs text-muted-foreground">Sharpening skills through hands‑on sessions</p>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>

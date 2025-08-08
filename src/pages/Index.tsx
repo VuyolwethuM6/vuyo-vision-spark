@@ -6,6 +6,7 @@ import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import Experience from '@/components/Experience';
 import Vision from '@/components/Vision';
+import Blog from '@/components/Blog';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Loader from '@/components/Loader';
@@ -93,6 +94,7 @@ const Index = () => {
         <Skills />
         <Experience />
         <Vision />
+        <Blog />
         <Contact />
       </main>
       <Footer />
