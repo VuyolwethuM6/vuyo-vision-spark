@@ -16,7 +16,7 @@ const Hero = () => {
       <div className="absolute inset-0 overflow-hidden">
         <div className="blob absolute top-20 left-20 w-64 h-64 animate-float" />
         <div className="blob absolute bottom-32 right-20 w-96 h-96 animate-float-delay" />
-        <div className="blob absolute top-1/2 left-1/2 w-80 h-80 animate-glow -translate-x-1/2 -translate-y-1/2" />
+        {/* <div className="blob absolute top-1/2 left-1/2 w-80 h-80 animate-delay -translate-x-1/2 -translate-y-1/2" /> */}
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
@@ -38,7 +38,7 @@ const Hero = () => {
 
               <div className="fade-in-up stagger-2">
                 <blockquote className="text-lg sm:text-xl md:text-2xl font-light leading-relaxed text-foreground/90 italic px-2 lg:px-0">
-                  "Building a legacy of empowerment, innovation, and transformation across Africa."
+                  "Building a legacy of empowerment, innovation, and transformation across Southern Africa."
                 </blockquote>
               </div>
 
@@ -54,7 +54,7 @@ const Hero = () => {
                 <Button 
                   size="lg" 
                   variant="outline" 
-                  className="border-border/50 hover:border-primary/50 px-8 py-3 text-lg"
+                  className="border-2 border-primary/30 hover:border-primary/50 px-8 py-3 text-lg"
                 >
                   <Download className="mr-2 h-5 w-5" />
                   Download CV
@@ -94,7 +94,7 @@ const Hero = () => {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 fade-in-up stagger-4">
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 fade-in-up stagger-4 hidden sm:block">
           <button
             onClick={() => scrollToSection('about')}
             className="flex flex-col items-center space-y-2 text-muted-foreground hover:text-primary transition-colors duration-300"
