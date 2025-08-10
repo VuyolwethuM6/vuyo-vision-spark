@@ -51,6 +51,7 @@ const Experience = () => {
       reference: {
         name: "Thandiwe Mbeki",
         role: "Head of Talent Acquisition",
+        avatar: 'src/assets/vuyolwethu-portrait.jpg',
         quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
         contact: { email: "thandiwe.mbeki@example.com", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/thandiwe-mbeki" }
       },

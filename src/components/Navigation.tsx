@@ -150,13 +150,13 @@ const Navigation = () => {
               </span>
             </div>
             {/* Navigation Items */}
-            <div className="flex-1 flex flex-col justify-center px-6 top-2 bg-background" >
-              <div className="space-y-4">
+            <div className="flex-1 flex flex-col justify-center px-6 top-4 bg-background min-h-screen" style={{ minHeight: '90vh' }}>
+              <div className="flex flex-col gap-5">
                 {navItems.slice(0, -1).map((item, index) => (
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`w-full text-left py-3 px-4 text-base font-medium transition-all duration-300 rounded-xl ${
+                    className={`w-full text-left py-4 px-4 text-base font-medium transition-all duration-300 rounded-xl ${
                       activeSection === item.id
                         ? 'text-primary border border-primary/20'
                         : 'text-muted-foreground hover:text-foreground hover:border hover:border-border/20'
@@ -170,7 +170,7 @@ const Navigation = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="w-full border-2 border-primary/30 hover:border-primary text-primary hover:bg-primary hover:text-primary-foreground py-3 px-4 text-base font-medium transition-all duration-300 shadow-lg hover:shadow-primary/25 mt-6"
+                  className="w-full border-2 border-primary/30 hover:border-primary text-primary hover:bg-primary hover:text-primary-foreground py-4 px-4 text-base font-medium transition-all duration-300 shadow-lg hover:shadow-primary/25 mt-8"
                   onClick={() => scrollToSection('contact')}
                   style={{ animationDelay: `${(navItems.length - 1) * 50}ms` }}
                 >
