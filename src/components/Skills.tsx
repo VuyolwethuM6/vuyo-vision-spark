@@ -21,6 +21,7 @@ const softSkills = [
   { name: 'Tutoring & Mentoring', level: 93, icon: Brain },
 ];
 
+
 const certifications = [
   {
     title: 'BSc Physics (Honours)',
@@ -35,7 +36,7 @@ const certifications = [
     issuer: 'Microsoft',
     status: 'In Progress',
     date: '2025',
-    image: '/placeholder.svg',
+    image: 'src/assets/capaciti.jfif',
     orientation: 'portrait' as const,
   },
   {
