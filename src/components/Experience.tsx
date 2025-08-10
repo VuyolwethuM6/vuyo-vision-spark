@@ -231,29 +231,33 @@ const Experience = () => {
                           <Avatar className="h-12 w-12">
                             <AvatarImage src={exp.reference.avatar || "/placeholder.svg"} alt={`${exp.reference.name} profile`} />
                             <AvatarFallback>
-                              {(exp.reference.name || "R").split(' ').map(n => n[0]).slice(0,2).join('')}
+                              {(exp.reference.name || "R").split(' ').map((n) => n[0]).slice(0, 2).join('')}
                             </AvatarFallback>
                           </Avatar>
-                          <div className="flex-1">
-                            <p className="italic text-sm text-muted-foreground">"{exp.reference.quote}"</p>
-                            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                              <div className="text-sm font-semibold text-foreground">{exp.reference.name}</div>
-                              <span className="text-xs text-muted-foreground">• {exp.reference.role}</span>
-                              {exp.reference.contact?.email && (
-                                <a href={`mailto:${exp.reference.contact.email}`} className="inline-flex items-center hover:text-primary transition-colors">
-                                  <Mail className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.email}
-                                </a>
-                              )}
-                              {exp.reference.contact?.phone && (
-                                <a href={`tel:${exp.reference.contact.phone}`} className="inline-flex items-center hover:text-primary transition-colors">
-                                  <Phone className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.phone}
-                                </a>
-                              )}
-                              {exp.reference.contact?.linkedin && (
-                                <a href={exp.reference.contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:text-primary transition-colors">
-                                  <Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn
-                                </a>
-                              )}
+                          <div className="flex-1 min-w-0">
+                            <p className="italic text-sm text-muted-foreground break-words">{exp.reference.quote}</p>
+                            <div className="mt-3 space-y-2">
+                              <div className="flex flex-wrap items-center gap-2 text-sm">
+                                <div className="font-semibold text-foreground break-words">{exp.reference.name}</div>
+                                <span className="text-muted-foreground">• {exp.reference.role}</span>
+                              </div>
+                              <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground">
+                                {exp.reference.contact?.email && (
+                                  <a href={`mailto:${exp.reference.contact.email}`} className="flex items-center hover:text-primary transition-colors break-words">
+                                    <Mail className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.email}
+                                  </a>
+                                )}
+                                {exp.reference.contact?.phone && (
+                                  <a href={`tel:${exp.reference.contact.phone}`} className="flex items-center hover:text-primary transition-colors break-words">
+                                    <Phone className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.phone}
+                                  </a>
+                                )}
+                                {exp.reference.contact?.linkedin && (
+                                  <a href={exp.reference.contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-primary transition-colors break-all">
+                                    <Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn
+                                  </a>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -266,12 +270,12 @@ const Experience = () => {
                             <AvatarImage src="/placeholder.svg" alt="Reference avatar placeholder" />
                             <AvatarFallback>RF</AvatarFallback>
                           </Avatar>
-                          <div className="flex-1">
-                            <p className="italic text-sm">Add a manager/client recommendation for this role.</p>
-                            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
-                              <span className="inline-flex items-center"><Mail className="w-3.5 h-3.5 mr-1" /> email@example.com</span>
-                              <span className="inline-flex items-center"><Phone className="w-3.5 h-3.5 mr-1" /> +27 00 000 0000</span>
-                              <span className="inline-flex items-center"><Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn URL</span>
+                          <div className="flex-1 min-w-0">
+                            <p className="italic text-sm break-words">Add a manager/client recommendation for this role.</p>
+                            <div className="mt-3 grid grid-cols-1 gap-2 text-xs">
+                              <span className="flex items-center break-words"><Mail className="w-3.5 h-3.5 mr-1" /> email@example.com</span>
+                              <span className="flex items-center break-words"><Phone className="w-3.5 h-3.5 mr-1" /> +27 00 000 0000</span>
+                              <span className="flex items-center break-all"><Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn URL</span>
                             </div>
                           </div>
                         </div>
