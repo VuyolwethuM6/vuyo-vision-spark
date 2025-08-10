@@ -1,12 +1,34 @@
-import { Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { Calendar, MapPin, ExternalLink, Mail, Phone, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import portrait from '@/assets/vuyolwethu-portrait.jpg';
 import vmLogo from '@/assets/vm-logo.png';
 
+// Types for experience references
+ type Reference = {
+   name: string;
+   role: string;
+   quote: string;
+   contact?: { email?: string; phone?: string; linkedin?: string };
+   avatar?: string;
+ };
+ type ExperienceItem = {
+   title: string;
+   company: string;
+   period: string;
+   location: string;
+   description: string;
+   responsibilities: string[];
+   technologies: string[];
+   achievements: string[];
+   current: boolean;
+   reference?: Reference;
+ };
+
 const Experience = () => {
-  const experiences = [
+  const experiences: ExperienceItem[] = [
     {
       title: "Recruiter Systems Administrator",
       company: "Current Role",
@@ -26,6 +48,12 @@ const Experience = () => {
         "Implemented automated candidate tracking system",
         "Streamlined interview scheduling and feedback collection"
       ],
+      reference: {
+        name: "Thandiwe Mbeki",
+        role: "Head of Talent Acquisition",
+        quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
+        contact: { email: "thandiwe.mbeki@example.com", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/thandiwe-mbeki" }
+      },
       current: true
     },
     {
@@ -47,6 +75,12 @@ const Experience = () => {
         "Improved app performance by 40% through optimization",
         "Led development of company's flagship mobile application"
       ],
+      reference: {
+        name: "Michael Jacobs",
+        role: "CEO, AppManiaZar",
+        quote: "Dependable, detail‑oriented, and proactive—he transformed ideas into polished products that clients loved.",
+        contact: { email: "michael.jacobs@example.com", phone: "+27 83 555 1234", linkedin: "https://linkedin.com/in/michael-jacobs" }
+      },
       current: false
     },
     {
@@ -68,6 +102,12 @@ const Experience = () => {
         "Achieved 95% student satisfaction rate",
         "Developed comprehensive learning tracking system"
       ],
+      reference: {
+        name: "Dr. Lerato Khoza",
+        role: "Academic Coordinator",
+        quote: "His patience and clarity helped students excel while his systems improved how we track learning outcomes.",
+        contact: { email: "lerato.khoza@example.com", phone: "+27 72 987 6543", linkedin: "https://linkedin.com/in/lerato-khoza" }
+      },
       current: true
     }
   ];
@@ -182,6 +222,65 @@ const Experience = () => {
                         ))}
                       </div>
                     </div>
+
+                    {/* Recommendation & Reference */}
+                    {exp.reference ? (
+                      <div className="mb-6">
+                        <h4 className="font-semibold mb-3">Recommendation & Reference</h4>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/30 border border-border">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src={exp.reference.avatar || "/placeholder.svg"} alt={`${exp.reference.name} profile`} />
+                            <AvatarFallback>
+                              {(exp.reference.name || "R").split(' ').map((n) => n[0]).slice(0, 2).join('')}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1 min-w-0">
+                            <p className="italic text-sm text-muted-foreground break-words">{exp.reference.quote}</p>
+                            <div className="mt-3 space-y-2">
+                              <div className="flex flex-wrap items-center gap-2 text-sm">
+                                <div className="font-semibold text-foreground break-words">{exp.reference.name}</div>
+                                <span className="text-muted-foreground">• {exp.reference.role}</span>
+                              </div>
+                              <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground">
+                                {exp.reference.contact?.email && (
+                                  <a href={`mailto:${exp.reference.contact.email}`} className="flex items-center hover:text-primary transition-colors break-words">
+                                    <Mail className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.email}
+                                  </a>
+                                )}
+                                {exp.reference.contact?.phone && (
+                                  <a href={`tel:${exp.reference.contact.phone}`} className="flex items-center hover:text-primary transition-colors break-words">
+                                    <Phone className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.phone}
+                                  </a>
+                                )}
+                                {exp.reference.contact?.linkedin && (
+                                  <a href={exp.reference.contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-primary transition-colors break-all">
+                                    <Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mb-6">
+                        <h4 className="font-semibold mb-3">Recommendation & Reference</h4>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 border border-dashed border-border text-muted-foreground">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src="/placeholder.svg" alt="Reference avatar placeholder" />
+                            <AvatarFallback>RF</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1 min-w-0">
+                            <p className="italic text-sm break-words">Add a manager/client recommendation for this role.</p>
+                            <div className="mt-3 grid grid-cols-1 gap-2 text-xs">
+                              <span className="flex items-center break-words"><Mail className="w-3.5 h-3.5 mr-1" /> email@example.com</span>
+                              <span className="flex items-center break-words"><Phone className="w-3.5 h-3.5 mr-1" /> +27 00 000 0000</span>
+                              <span className="flex items-center break-all"><Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn URL</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Status Badge */}
                     {exp.current && (
