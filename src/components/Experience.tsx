@@ -1,12 +1,34 @@
-import { Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { Calendar, MapPin, ExternalLink, Mail, Phone, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import portrait from '@/assets/vuyolwethu-portrait.jpg';
 import vmLogo from '@/assets/vm-logo.png';
 
+// Types for experience references
+ type Reference = {
+   name: string;
+   role: string;
+   quote: string;
+   contact?: { email?: string; phone?: string; linkedin?: string };
+   avatar?: string;
+ };
+ type ExperienceItem = {
+   title: string;
+   company: string;
+   period: string;
+   location: string;
+   description: string;
+   responsibilities: string[];
+   technologies: string[];
+   achievements: string[];
+   current: boolean;
+   reference?: Reference;
+ };
+
 const Experience = () => {
-  const experiences = [
+  const experiences: ExperienceItem[] = [
     {
       title: "Recruiter Systems Administrator",
       company: "Current Role",
@@ -182,6 +204,61 @@ const Experience = () => {
                         ))}
                       </div>
                     </div>
+
+                    {/* Recommendation & Reference */}
+                    {exp.reference ? (
+                      <div className="mb-6">
+                        <h4 className="font-semibold mb-3">Recommendation & Reference</h4>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/30 border border-border">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src={exp.reference.avatar || "/placeholder.svg"} alt={`${exp.reference.name} profile`} />
+                            <AvatarFallback>
+                              {(exp.reference.name || "R").split(' ').map(n => n[0]).slice(0,2).join('')}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="italic text-sm text-muted-foreground">"{exp.reference.quote}"</p>
+                            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                              <div className="text-sm font-semibold text-foreground">{exp.reference.name}</div>
+                              <span className="text-xs text-muted-foreground">• {exp.reference.role}</span>
+                              {exp.reference.contact?.email && (
+                                <a href={`mailto:${exp.reference.contact.email}`} className="inline-flex items-center hover:text-primary transition-colors">
+                                  <Mail className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.email}
+                                </a>
+                              )}
+                              {exp.reference.contact?.phone && (
+                                <a href={`tel:${exp.reference.contact.phone}`} className="inline-flex items-center hover:text-primary transition-colors">
+                                  <Phone className="w-3.5 h-3.5 mr-1" /> {exp.reference.contact.phone}
+                                </a>
+                              )}
+                              {exp.reference.contact?.linkedin && (
+                                <a href={exp.reference.contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:text-primary transition-colors">
+                                  <Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mb-6">
+                        <h4 className="font-semibold mb-3">Recommendation & Reference</h4>
+                        <div className="flex items-start gap-4 p-4 rounded-xl bg-muted/20 border border-dashed border-border text-muted-foreground">
+                          <Avatar className="h-12 w-12">
+                            <AvatarImage src="/placeholder.svg" alt="Reference avatar placeholder" />
+                            <AvatarFallback>RF</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="italic text-sm">Add a manager/client recommendation for this role.</p>
+                            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+                              <span className="inline-flex items-center"><Mail className="w-3.5 h-3.5 mr-1" /> email@example.com</span>
+                              <span className="inline-flex items-center"><Phone className="w-3.5 h-3.5 mr-1" /> +27 00 000 0000</span>
+                              <span className="inline-flex items-center"><Linkedin className="w-3.5 h-3.5 mr-1" /> LinkedIn URL</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Status Badge */}
                     {exp.current && (
