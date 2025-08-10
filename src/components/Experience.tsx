@@ -48,6 +48,12 @@ const Experience = () => {
         "Implemented automated candidate tracking system",
         "Streamlined interview scheduling and feedback collection"
       ],
+      reference: {
+        name: "Thandiwe Mbeki",
+        role: "Head of Talent Acquisition",
+        quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
+        contact: { email: "thandiwe.mbeki@example.com", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/thandiwe-mbeki" }
+      },
       current: true
     },
     {
@@ -69,6 +75,12 @@ const Experience = () => {
         "Improved app performance by 40% through optimization",
         "Led development of company's flagship mobile application"
       ],
+      reference: {
+        name: "Michael Jacobs",
+        role: "CEO, AppManiaZar",
+        quote: "Dependable, detail‑oriented, and proactive—he transformed ideas into polished products that clients loved.",
+        contact: { email: "michael.jacobs@example.com", phone: "+27 83 555 1234", linkedin: "https://linkedin.com/in/michael-jacobs" }
+      },
       current: false
     },
     {
@@ -90,6 +102,12 @@ const Experience = () => {
         "Achieved 95% student satisfaction rate",
         "Developed comprehensive learning tracking system"
       ],
+      reference: {
+        name: "Dr. Lerato Khoza",
+        role: "Academic Coordinator",
+        quote: "His patience and clarity helped students excel while his systems improved how we track learning outcomes.",
+        contact: { email: "lerato.khoza@example.com", phone: "+27 72 987 6543", linkedin: "https://linkedin.com/in/lerato-khoza" }
+      },
       current: true
     }
   ];
