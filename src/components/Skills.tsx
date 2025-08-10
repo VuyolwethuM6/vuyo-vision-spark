@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 
 // Technology icons as SVG components
 const ReactIcon = () => (
-  <img src="src/assets/react.png" alt="React" className="w-7 h-6" />
+  <img src="/assets/react.png" alt="React" className="w-7 h-6" />
 );
 
 const TypeScriptIcon = () => (
