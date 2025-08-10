@@ -3,45 +3,59 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Badge } from '@/components/ui/badge';
 
-// Technology icons as SVG components
+// Import images as modules
+import reactImg from '../assets/react.png';
+import typescriptImg from '../assets/typescript.svg';
+import firebaseImg from '../assets/firebase.png';
+import supabaseImg from '../assets/supabase.png';
+import breezyhrImg from '../assets/breezyhr.png';
+import zapierImg from '../assets/zapier.svg';
+import powerappsImg from '../assets/powerapps.png';
+import excelImg from '../assets/excel.webp';
+import wordpressImg from '../assets/wordpress.svg';
+import flutterImg from '../assets/flutter.png';
+import capacitiImg from '../assets/capaciti.jfif';
+import yesAiCertImg from '../assets/yes-ai-cert.PNG';
+
+// Technology icons as components using imported images
 const ReactIcon = () => (
-  <img src="/assets/react.png" alt="React" className="w-7 h-6" />
+  <img src={reactImg} alt="React" className="w-7 h-6" />
 );
 
 const TypeScriptIcon = () => (
-  <img src="src/assets/typescript.svg" alt="React" className="w-7 h-6" />
+  <img src={typescriptImg} alt="TypeScript" className="w-7 h-6" />
 );
 
 const FirebaseIcon = () => (
-  <img src="src/assets/firebase.png" alt="React" className="w-7 h-6" />
+  <img src={firebaseImg} alt="Firebase" className="w-7 h-6" />
 );
 
 const SupabaseIcon = () => (
-  <img src="src/assets/supabase.png" alt="React" className="w-7 h-6" />
+  <img src={supabaseImg} alt="Supabase" className="w-7 h-6" />
 );
 
 const BreezyIcon = () => (
-<img src="src/assets/breezyhr.png" alt="React" className="w-7 h-6" />
+<img src={breezyhrImg} alt="BreezyHR" className="w-7 h-6" />
 );
 
 const ZapierIcon = () => (
-<img src="src/assets/zapier.svg" alt="React" className="w-7 h-6" />
+<img src={zapierImg} alt="Zapier" className="w-7 h-6" />
 );
 
 const PowerAppsIcon = () => (
-<img src="src/assets/powerapps.png" alt="React" className="w-7 h-6" />
+<img src={powerappsImg} alt="Power Apps" className="w-7 h-6" />
 );
 
 const ExcelIcon = () => (
-<img src="src/assets/excel.webp" alt="React" className="w-7 h-6" />
+<img src={excelImg} alt="Excel" className="w-7 h-6" />
 );
 
 const WordPressIcon = () => (
-<img src="src/assets/wordpress.svg" alt="React" className="w-7 h-6" />
+<img src={wordpressImg} alt="WordPress" className="w-7 h-6" />
 );
 
 const FlutterIcon = () => (
-<img src="src/assets/flutter.png" alt="React" className="w-7 h-6" />
+<img src={flutterImg} alt="Flutter" className="w-7 h-6" />
 );
 
 const PlusIcon = ({ className }: { className?: string }) => (
@@ -112,7 +126,7 @@ const certifications = [
     issuer: 'Microsoft',
     status: 'In Progress',
     date: '2025',
-    image: 'src/assets/capaciti.jfif',
+    image: capacitiImg,
     orientation: 'portrait' as const,
   },
   {
@@ -120,7 +134,7 @@ const certifications = [
     issuer: 'AAPC',
     status: 'Completed',
     date: '2022',
-    image: 'src/assets/yes-ai-cert.png',
+    image: yesAiCertImg,
     orientation: 'portrait' as const,
   },
 ];
