@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ExternalLink, Github, ArrowRight, Building2, GraduationCap, ShoppingCart, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
-  const [isAnimating, setIsAnimating] = useState(false);
 
   const projects = [
     {
@@ -92,25 +91,6 @@ const Projects = () => {
 
   const filteredProjects = filter === 'all' ? projects : projects.filter(p => p.category === filter);
 
-  // Handle filter changes with smooth transitions
-  const handleFilterChange = (newFilter: string) => {
-    if (newFilter === filter) return; // Prevent unnecessary re-renders
-    
-    setIsAnimating(true);
-    setTimeout(() => {
-      setFilter(newFilter);
-      setIsAnimating(false);
-    }, 150);
-  };
-
-  // Reset animations when filter changes
-  useEffect(() => {
-    const elements = document.querySelectorAll('.project-card');
-    elements.forEach((el, index) => {
-      (el as HTMLElement).style.animationDelay = `${index * 100}ms`;
-    });
-  }, [filter]);
-
   return (
     <section id="projects" className="py-24 relative">
       <div className="container mx-auto px-6">
@@ -139,13 +119,12 @@ const Projects = () => {
                 key={category.id}
                 variant={filter === category.id ? "default" : "outline"}
                 size="sm"
-                onClick={() => handleFilterChange(category.id)}
-                disabled={isAnimating}
+                onClick={() => setFilter(category.id)}
                 className={`transition-all duration-300 ${
                   filter === category.id 
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90' 
-                    : 'border-border/50 hover:border-primary/50 hover:bg-accent hover:text-accent-foreground'
-                } ${isAnimating ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    ? 'btn-gradient text-white' 
+                    : 'border-border/50 hover:border-primary/50'
+                }`}
               >
                 {category.label}
               </Button>
@@ -153,12 +132,11 @@ const Projects = () => {
           </div>
 
           {/* Projects Grid */}
-          <div className={`grid md:grid-cols-2 gap-8 transition-opacity duration-300 ${isAnimating ? 'opacity-50' : 'opacity-100'}`}>
+          <div className="grid md:grid-cols-2 gap-8">
             {filteredProjects.map((project, index) => (
               <div
-                key={`${filter}-${project.id}`}
-                className="project-card glass-card p-6 rounded-2xl hover-lift fade-in-up"
-                style={{ animationDelay: `${index * 100}ms` }}
+                key={project.id}
+                className={`glass-card p-6 rounded-2xl hover-lift fade-in-up stagger-${index + 1}`}
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center space-x-3">
