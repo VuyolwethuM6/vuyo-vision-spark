@@ -135,28 +135,50 @@ const softSkills = [
 
 const certifications = [
   {
-    title: 'BSc Physics (Honours)',
-    issuer: 'University',
+    title: 'Full Stack Development',
+    issuer: 'CAPACITI',
     status: 'Completed',
-    date: '2018',
-    image: '/placeholder.svg',
-    orientation: 'landscape' as const,
-  },
-  {
-    title: 'Power Apps (In Progress)',
-    issuer: 'Microsoft',
-    status: 'In Progress',
     date: '2025',
-    image: capacitiImg,
+    image: '/src/assets/capaciti-fullstack.jfif',
     orientation: 'portrait' as const,
   },
   {
+    title: 'Full Stack Development',
+    issuer: 'FNB App Academy',
+    status: 'Completed',
+    date: '2025',
+    image: '/src/assets/fullstack.png',
+    orientation: 'portrait' as const,
+  },
+  {
+    title: 'AI Explorer & Pathfinder',
+    issuer: 'Youth Employment Service (YES)',
+    status: 'Completed',
+    date: '2025',
+    image: yesAiCertImg,
+    orientation: 'portrait' as const,
+  },
+    {
+    title: 'AI Fluency',
+    issuer: 'Microsoft',
+    status: 'Completed',
+    date: '2025',
+    image: '/src/assets/ai-fluency.png',
+    orientation: 'landscape' as const,
+  },  {
     title: 'CPC Medical Coding',
     issuer: 'AAPC',
     status: 'Completed',
     date: '2022',
     image: yesAiCertImg,
-    orientation: 'portrait' as const,
+    orientation: 'landscape' as const,
+  },  {
+    title: 'CPC Medical Coding',
+    issuer: 'AAPC',
+    status: 'Completed',
+    date: '2022',
+    image: yesAiCertImg,
+    orientation: 'landscape' as const,
   },
 ];
 
@@ -315,7 +337,7 @@ const Skills = () => {
                         src={cert.image}
                         alt={`${cert.title} certificate preview`}
                         loading="lazy"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full "
                       />
                     </AspectRatio>
                   </div>

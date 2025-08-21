@@ -21,7 +21,7 @@ const Navigation = () => {
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
-    { id: 'vision', label: 'Vision' },
+
     { id: 'contact', label: 'Contact' },
   ];
 

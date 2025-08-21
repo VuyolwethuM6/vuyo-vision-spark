@@ -1,6 +1,7 @@
 import { ChevronDown, Download, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import portraitImage from '@/assets/vuyolwethu-portrait.jpg';
+import { useState } from 'react';
 
 const Hero = () => {
   const scrollToSection = (sectionId: string) => {
@@ -51,13 +52,20 @@ const Hero = () => {
                   View Projects
                 </Button>
                 
-                <Button 
-                  size="lg" 
-                  variant="outline" 
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
                   className="border-2 border-primary/30 hover:border-primary/50 px-8 py-3 text-lg"
                 >
-                  <Download className="mr-2 h-5 w-5" />
-                  Download CV
+                  <a
+                    href="https://reslink.io/reslink/vuyolwethu-mabhuleka-junior-software-developer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download className="mr-2 h-5 w-5" />
+                    Download CV
+                  </a>
                 </Button>
               </div>
 

@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import portrait from '@/assets/vuyolwethu-portrait.jpg';
-import vmLogo from '@/assets/vm-logo.png';
+import portrait from '@/assets/pythons.jpg';
+import vmLogo from '@/assets/present.jpg';
 
 // Types for experience references
  type Reference = {
@@ -49,11 +49,11 @@ const Experience = () => {
         "Streamlined interview scheduling and feedback collection"
       ],
       reference: {
-        name: "Thandiwe Mbeki",
+        name: "Faith Zwane",
         role: "Head of Talent Acquisition",
         avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
-        contact: { email: "thandiwe.mbeki@example.com", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/thandiwe-mbeki" }
+        contact: { email: "faith.ndlovu@capaciti.org.za", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/faith-ndlovu" }
       },
       current: true
     },
@@ -293,9 +293,15 @@ const Experience = () => {
                           <span className="text-sm font-medium text-green-400">Currently Active</span>
                         </div>
                         
-                        <Button variant="ghost" size="sm" className="text-primary hover:text-primary-glow">
+                        <a
+                          href="https://www.linkedin.com/in/vuyolwethu-m/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Button variant="ghost" size="sm" className="text-primary hover:text-primary-glow">
                           <ExternalLink className="w-4 h-4" />
-                        </Button>
+                          </Button>
+                        </a>
                       </div>
                     )}
                   </div>

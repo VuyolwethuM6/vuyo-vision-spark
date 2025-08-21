@@ -93,7 +93,7 @@ const Index = () => {
         <Projects />
         <Skills />
         <Experience />
-        <Vision />
+      
         <Blog />
         <Contact />
       </main>
