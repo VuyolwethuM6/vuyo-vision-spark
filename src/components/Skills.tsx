@@ -15,7 +15,9 @@ import powerappsImg from '../assets/powerapps.png';
 import excelImg from '../assets/excel.webp';
 import wordpressImg from '../assets/wordpress.svg';
 import flutterImg from '../assets/flutter.png';
-import capacitiImg from '../assets/capaciti.jfif';
+import capacitiImg from '../assets/capaciti-fullstack.jfif';
+import fullstackImg from '../assets/fullstack.png';
+import aiFluencyImg from '../assets/ai-fluency.png';
 import yesAiCertImg from '../assets/yes-ai-cert.PNG';
 
 // Technology icons as components using imported images
@@ -140,7 +142,7 @@ const certifications = [
     issuer: 'CAPACITI',
     status: 'Completed',
     date: '2025',
-    image: '../assets/capaciti-fullstack.jfif',
+    image: capacitiImg,
     orientation: 'portrait' as const,
   },
   {
@@ -148,7 +150,7 @@ const certifications = [
     issuer: 'FNB App Academy',
     status: 'Completed',
     date: '2025',
-    image: '../assets/fullstack.png',
+    image: fullstackImg,
     orientation: 'portrait' as const,
   },
   {
@@ -164,7 +166,7 @@ const certifications = [
     issuer: 'Microsoft',
     status: 'Completed',
     date: '2025',
-    image: '/src/assets/ai-fluency.png',
+    image: aiFluencyImg,
     orientation: 'landscape' as const,
   },  {
     title: 'CPC Medical Coding',
