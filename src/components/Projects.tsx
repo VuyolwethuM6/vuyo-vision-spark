@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ExternalLink, Github, ArrowRight, Building2, GraduationCap, ShoppingCart, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -81,15 +81,49 @@ const Projects = () => {
     }
   ];
 
+  // --- changed: derive categories from projects and normalize labels ---
+  const formatLabel = (id: string) => {
+    const map: Record<string, string> = {
+      holding: 'Holding Company',
+      edtech: 'EdTech',
+      ecommerce: 'E-commerce',
+      platform: 'Platforms'
+    };
+    return map[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
+  };
+
+  // normalize and trim category ids from data to avoid casing/whitespace issues
+  const derivedCategoryIds = Array.from(
+    new Set(
+      projects
+        .map(p => (p.category || '').toString().trim().toLowerCase())
+        .filter(Boolean)
+    )
+  );
+
   const categories = [
     { id: 'all', label: 'All Projects' },
-    { id: 'holding', label: 'Holding Company' },
-    { id: 'edtech', label: 'EdTech' },
-    { id: 'ecommerce', label: 'E-commerce' },
-    { id: 'platform', label: 'Platforms' }
+    ...derivedCategoryIds.map(id => ({ id, label: formatLabel(id) }))
   ];
+  // --- end changed ---
 
-  const filteredProjects = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+  // --- changed: normalize comparison to lowercase ---
+  const normalizedFilter = (filter || '').toString().trim().toLowerCase();
+  const filteredProjects =
+    normalizedFilter === 'all'
+      ? projects
+      : projects.filter(
+          p => (p.category || '').toString().trim().toLowerCase() === normalizedFilter
+        );
+  // --- end changed ---
+
+  // helper to toggle same filter back to 'all'
+  const handleCategoryClick = (id: string) => {
+    const norm = id.toString().trim().toLowerCase();
+    setFilter(prev => (prev.toString().trim().toLowerCase() === norm ? 'all' : norm));
+  };
+
+ 
 
   return (
     <section id="projects" className="py-24 relative">
@@ -117,11 +151,13 @@ const Projects = () => {
             {categories.map((category) => (
               <Button
                 key={category.id}
-                variant={filter === category.id ? "default" : "outline"}
+                type="button"
+                variant={normalizedFilter === category.id ? "default" : "outline"}
                 size="sm"
-                onClick={() => setFilter(category.id)}
+                onClick={() => handleCategoryClick(category.id)}
+                aria-pressed={normalizedFilter === category.id}
                 className={`transition-all duration-300 ${
-                  filter === category.id 
+                  normalizedFilter === category.id 
                     ? 'btn-gradient text-white' 
                     : 'border-border/50 hover:border-primary/50'
                 }`}
@@ -131,11 +167,18 @@ const Projects = () => {
             ))}
           </div>
 
+          {/* DEBUG: show filtered count and titles (remove when fixed)
+          <div className="text-center mb-6 text-sm text-muted-foreground">
+            <strong>Filtered:</strong> {filteredProjects.length} — {filteredProjects.map(p => p.title).join(', ') || 'none'}
+          </div> */}
+ 
           {/* Projects Grid */}
           <div className="grid md:grid-cols-2 gap-8">
             {filteredProjects.map((project, index) => (
               <div
                 key={project.id}
+                // force visible while debugging in case CSS makes it invisible
+                style={{ display: 'block', opacity: 1 }}
                 className={`glass-card p-6 rounded-2xl hover-lift fade-in-up stagger-${index + 1}`}
               >
                 <div className="flex items-start justify-between mb-4">
