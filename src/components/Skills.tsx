@@ -311,6 +311,16 @@ const Skills = () => {
                 </Card>
               ))}
             </div>
+            
+            {/* View All Certificates Button */}
+            <div className="text-center mt-8">
+              <a 
+                href="/certificates" 
+                className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                View All Certificates
+              </a>
+            </div>
           </div>
         </div>
       </div>
