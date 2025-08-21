@@ -146,7 +146,7 @@ const certifications = [
     orientation: 'portrait' as const,
   },
   {
-    title: 'Full Stack Development',
+    title: 'FNB Full Stack Development',
     issuer: 'FNB App Academy',
     status: 'Completed',
     date: '2025',
@@ -176,7 +176,7 @@ const certifications = [
     image: yesAiCertImg,
     orientation: 'landscape' as const,
   },  {
-    title: 'CPC Medical Coding',
+    title: 'Medical Coding',
     issuer: 'AAPC',
     status: 'Completed',
     date: '2022',
