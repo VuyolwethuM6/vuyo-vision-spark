@@ -140,7 +140,7 @@ const certifications = [
     issuer: 'CAPACITI',
     status: 'Completed',
     date: '2025',
-    image: '/src/assets/capaciti-fullstack.jfif',
+    image: '../assets/capaciti-fullstack.jfif',
     orientation: 'portrait' as const,
   },
   {
@@ -148,7 +148,7 @@ const certifications = [
     issuer: 'FNB App Academy',
     status: 'Completed',
     date: '2025',
-    image: '/src/assets/fullstack.png',
+    image: '../assets/fullstack.png',
     orientation: 'portrait' as const,
   },
   {
@@ -170,7 +170,7 @@ const certifications = [
     title: 'CPC Medical Coding',
     issuer: 'AAPC',
     status: 'Completed',
-    date: '2022',
+    date: '/placeholder.svg',
     image: yesAiCertImg,
     orientation: 'landscape' as const,
   },  {
@@ -178,7 +178,7 @@ const certifications = [
     issuer: 'AAPC',
     status: 'Completed',
     date: '2022',
-    image: yesAiCertImg,
+    image: '/placeholder.svg',
     orientation: 'landscape' as const,
   },
 ];
