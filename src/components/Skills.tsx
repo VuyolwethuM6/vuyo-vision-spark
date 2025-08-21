@@ -2,6 +2,7 @@ import { Code, Database, Palette, Users, Brain, Zap, Star } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
 
 // Import images as modules
 import reactImg from '../assets/react.png';
@@ -314,12 +315,12 @@ const Skills = () => {
             
             {/* View All Certificates Button */}
             <div className="text-center mt-8">
-              <a 
-                href="/certificates" 
+              <Link 
+                to="/certificates" 
                 className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 View All Certificates
-              </a>
+              </Link>
             </div>
           </div>
         </div>

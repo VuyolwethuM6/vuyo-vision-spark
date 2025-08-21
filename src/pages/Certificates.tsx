@@ -1,8 +1,11 @@
+import { useState, useEffect } from 'react';
 import { ArrowLeft, Calendar, Award, ExternalLink } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
+import Loader from '../components/Loader';
 
 // Import images as modules
 import capacitiImg from '../assets/capaciti.jfif';
@@ -78,16 +81,32 @@ const certificates = [
 ];
 
 const Certificates = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" onClick={() => window.history.back()}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
-            </Button>
+            <Link to="/">
+              <Button variant="ghost" size="sm">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+            </Link>
             <div>
               <h1 className="text-2xl font-bold">Certificates & Achievements</h1>
               <p className="text-muted-foreground">Professional certifications and educational achievements</p>
@@ -202,9 +221,11 @@ const Certificates = () => {
               I believe in lifelong learning and staying current with industry trends. 
               These certifications represent my commitment to professional growth and excellence.
             </p>
-            <Button onClick={() => window.history.back()}>
-              Back to Skills
-            </Button>
+            <Link to="/">
+              <Button>
+                Back to Skills
+              </Button>
+            </Link>
           </div>
         </div>
       </main>
