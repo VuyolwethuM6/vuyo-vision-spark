@@ -51,7 +51,7 @@ const Experience = () => {
       reference: {
         name: "Thandiwe Mbeki",
         role: "Head of Talent Acquisition",
-        avatar: 'src/assets/vuyolwethu-portrait.jpg',
+        avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
         contact: { email: "thandiwe.mbeki@example.com", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/thandiwe-mbeki" }
       },
@@ -79,6 +79,7 @@ const Experience = () => {
       reference: {
         name: "Michael Jacobs",
         role: "CEO, AppManiaZar",
+        avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "Dependable, detail‑oriented, and proactive—he transformed ideas into polished products that clients loved.",
         contact: { email: "michael.jacobs@example.com", phone: "+27 83 555 1234", linkedin: "https://linkedin.com/in/michael-jacobs" }
       },
@@ -106,6 +107,7 @@ const Experience = () => {
       reference: {
         name: "Dr. Lerato Khoza",
         role: "Academic Coordinator",
+        avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "His patience and clarity helped students excel while his systems improved how we track learning outcomes.",
         contact: { email: "lerato.khoza@example.com", phone: "+27 72 987 6543", linkedin: "https://linkedin.com/in/lerato-khoza" }
       },

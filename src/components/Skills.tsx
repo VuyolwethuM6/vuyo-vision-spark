@@ -58,6 +58,13 @@ const FlutterIcon = () => (
 <img src={flutterImg} alt="Flutter" className="w-7 h-6" />
 );
 
+// Tailwind CSS icon as an SVG component
+const TailwindIcon = () => (
+  <svg viewBox="0 0 24 24" className="w-7 h-6" fill="currentColor">
+    <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/>
+  </svg>
+);
+
 const PlusIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
     <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
@@ -65,51 +72,65 @@ const PlusIcon = ({ className }: { className?: string }) => (
 );
 
 const techSkills = [
+  // Frontend Development
   { 
-    name: 'React & TypeScript', 
+    name: 'React, TypeScript, & Tailwind CSS', 
     level: 5, 
-    icons: [ReactIcon, TypeScriptIcon],
-    description: 'Modern frontend development'
+    icons: [ReactIcon, TypeScriptIcon, TailwindIcon],
+    description: 'Complete frontend stack with CSS styling'
   },
+  
+  // Backend & Database
   { 
     name: 'Firebase & Supabase', 
     level: 4, 
     icons: [FirebaseIcon, SupabaseIcon],
-    description: 'Backend as a Service'
+    description: 'Backend as a Service & Database'
   },
+  
+  // Business Tools & Automation
   { 
     name: 'BreezyHR & Zapier', 
     level: 5, 
     icons: [BreezyIcon, ZapierIcon],
-    description: 'HR automation & integrations'
+    description: 'HR automation & workflow integrations'
   },
   { 
     name: 'Power Apps & Excel', 
     level: 4, 
     icons: [PowerAppsIcon, ExcelIcon],
-    description: 'Microsoft business tools'
+    description: 'Microsoft business applications'
   },
+  
+  // Web & Mobile Development
   { 
     name: 'WordPress & Flutter', 
     level: 4, 
     icons: [WordPressIcon, FlutterIcon],
-    description: 'Web & mobile development'
+    description: 'Web CMS & cross-platform mobile'
   },
+  
+  // Architecture & Leadership
   { 
     name: 'System Architecture', 
     level: 5, 
     icons: [Brain],
-    description: 'Technical leadership'
+    description: 'Technical leadership & system design'
   },
 ];
 
 const softSkills = [
-  { name: 'Leadership & Management', level: 5, icon: Users, description: 'Team leadership' },
-  { name: 'Strategic Thinking', level: 5, icon: Brain, description: 'Strategic planning' },
-  { name: 'Problem Solving', level: 5, icon: Zap, description: 'Analytical thinking' },
-  { name: 'Communication', level: 4, icon: Users, description: 'Clear communication' },
-  { name: 'Project Management', level: 4, icon: Palette, description: 'Project coordination' },
-  { name: 'Tutoring & Mentoring', level: 5, icon: Brain, description: 'Knowledge sharing' },
+  // Leadership & Management
+  { name: 'Leadership & Management', level: 5, icon: Users, description: 'Team leadership & project management' },
+  { name: 'Strategic Thinking', level: 5, icon: Brain, description: 'Strategic planning & decision making' },
+  
+  // Communication & Collaboration
+  { name: 'Communication', level: 4, icon: Users, description: 'Clear verbal & written communication' },
+  { name: 'Problem Solving', level: 5, icon: Zap, description: 'Analytical thinking & troubleshooting' },
+  
+  // Project & Process Management
+  { name: 'Project Management', level: 4, icon: Palette, description: 'Project coordination & delivery' },
+  { name: 'Tutoring & Mentoring', level: 5, icon: Brain, description: 'Knowledge sharing & skill development' },
 ];
 
 const certifications = [
