@@ -100,13 +100,13 @@ const Certificates = () => {
       {/* Header */}
       <header className="border-b">
         <div className="container mx-auto px-6 py-4">
+          <Link to="/">
+            <Button variant="ghost" size="sm" >
+              <ArrowLeft className="w-4 h-4" />
+              Back
+            </Button>
+          </Link>
           <div className="flex items-center gap-4">
-            <Link to="/">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-            </Link>
             <div>
               <h1 className="text-2xl font-bold">Certificates & Achievements</h1>
               <p className="text-muted-foreground">Professional certifications and educational achievements</p>
