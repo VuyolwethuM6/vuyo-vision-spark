@@ -181,6 +181,22 @@ const Projects = () => {
                 style={{ display: 'block', opacity: 1 }}
                 className={`glass-card p-6 rounded-2xl hover-lift fade-in-up stagger-${index + 1}`}
               >
+                {/* Image: top of card */}
+                {/* <div className="w-full mb-4 overflow-hidden rounded-xl">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} image`}
+                      loading="lazy"
+                      className="w-full h-44 md:h-36 lg:h-48 object-cover "
+                    />
+                  ) : (
+                    <div className="w-full h-44 md:h-36 lg:h-48 bg-muted/20 flex items-center justify-center text-sm text-muted-foreground">
+                      No image
+                    </div>
+                  )}
+                </div> */}
+
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">

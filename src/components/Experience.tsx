@@ -242,7 +242,7 @@ const Experience = () => {
                             <div className="mt-3 space-y-2">
                               <div className="flex flex-wrap items-center gap-2 text-sm">
                                 <div className="font-semibold text-foreground break-words">{exp.reference.name}</div>
-                                <span className="text-muted-foreground">• {exp.reference.role}</span>
+                                <span className="text-primary text-muted-foreground">• {exp.reference.role}</span>
                               </div>
                               <div className="grid grid-cols-1 gap-2 text-xs text-muted-foreground">
                                 {exp.reference.contact?.email && (
@@ -298,7 +298,7 @@ const Experience = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Button variant="ghost" size="sm" className="text-primary hover:text-primary-glow">
+                          <Button variant="ghost" size="sm" className="text-primary ">
                           <ExternalLink className="w-4 h-4" />
                           </Button>
                         </a>
