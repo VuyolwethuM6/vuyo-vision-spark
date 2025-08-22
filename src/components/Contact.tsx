@@ -19,14 +19,14 @@ const Contact = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "vuyolwethu@vmhcapital.co.za",
-      href: "mailto:vuyolwethu@vmhcapital.co.za"
+      value: "vmabhuleka@gmail.com",
+      href: "mailto:vmabhuleka@gmail.com"
     },
     {
       icon: Phone,
       label: "WhatsApp",
-      value: "+27 (0) 123 456 789",
-      href: "https://wa.me/27123456789"
+      value: "+27 733 913 206",
+      href: "https://wa.me/27733913206"
     },
     {
       icon: MapPin,
@@ -38,7 +38,7 @@ const Contact = () => {
       icon: Calendar,
       label: "Schedule a Call",
       value: "Book on Calendly",
-      href: "https://calendly.com/vuyolwethu"
+      href: "https://calendly.com/vmabhuleka"
     }
   ];
 
@@ -46,12 +46,12 @@ const Contact = () => {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com/in/vuyolwethu-mabhuleka"
+      href: "https://www.linkedin.com/in/vuyolwethu-mabhuleka-0657b42a0/"
     },
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/vuyolwethu"
+      href: "https://github.com/vuyolwethuM6"
     }
   ];
 
