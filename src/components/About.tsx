@@ -41,8 +41,10 @@ const About = () => {
             </h2>
             
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              I'm a passionate entrepreneur and systems architect dedicated to building 
-              innovative solutions that drive transformation across the African continent.
+              I am a Junior Full Stack Developer, Systems Architect, and Recruitment Technologist with a passion
+               for entrepreneurship and education. 
+               I focus on building solutions that transform how people learn, work, and grow across
+               the African continent.
             </p>
           </div>
 
@@ -51,14 +53,13 @@ const About = () => {
             <div className="space-y-6 fade-in-up stagger-1">
               <h3 className="text-2xl md:text-3xl font-bold">Life Mission</h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                My journey is centered around building a universal legacy through education, 
-                technology, and systematic innovation. I believe in creating sustainable 
-                systems that empower individuals and communities to achieve their full potential.
+                My mission is to build a lasting legacy through education, technology, 
+                and system-driven innovation. I design sustainable platforms that empower 
+                individuals and communities to reach their full potential.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                From developing recruitment technologies to creating educational platforms, 
-                every project I undertake is driven by the vision of transforming how we 
-                learn, work, and grow in the modern digital economy.
+                From recruitment technologies to educational platforms, my work is guided by a single vision:
+                <span className="font-medium"> enabling transformation in the modern digital economy</span>.
               </p>
               
               <div className="glass-card p-6 rounded-2xl">
@@ -73,12 +74,12 @@ const About = () => {
             <div className="space-y-6 fade-in-up stagger-2">
               <h3 className="text-2xl md:text-3xl font-bold">Current Focus</h3>
               <div className="space-y-4">
-                <div className="glass-card p-4 rounded-xl hover-lift">
+                {/* <div className="glass-card p-4 rounded-xl hover-lift">
                   <h4 className="font-semibold text-primary mb-2">VMH Capital</h4>
                   <p className="text-sm text-muted-foreground">
                     Building a holding company that incubates innovative African tech solutions
                   </p>
-                </div>
+                </div> */}
                 
                 <div className="glass-card p-4 rounded-xl hover-lift">
                   <h4 className="font-semibold text-secondary mb-2">VTS Studio</h4>

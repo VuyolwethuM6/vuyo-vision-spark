@@ -32,8 +32,8 @@ const Hero = () => {
                 </h1>
                 
                 <div className="text-base sm:text-lg md:text-xl text-muted-foreground space-y-1 lg:space-y-2 stagger-1">
-                  <p className="font-medium">Founder | Systems Architect</p>
-                  <p>Recruitment Technologist | Tutor</p>
+                  <p className="font-medium">Junior Full Stack Developer | Systems Architect</p>
+                  <p>Recruitment Technologist | Founder | Physicist</p>
                 </div>
               </div>
 
