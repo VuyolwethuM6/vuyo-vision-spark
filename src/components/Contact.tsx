@@ -46,7 +46,7 @@ const Contact = () => {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/vuyolwethu-mabhuleka-0657b42a0/"
+      href: "https://www.linkedin.com/in/vmabhuleka/"
     },
     {
       icon: Github,
