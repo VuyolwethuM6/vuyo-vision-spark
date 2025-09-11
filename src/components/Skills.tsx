@@ -168,21 +168,7 @@ const certifications = [
     date: '2025',
     image: aiFluencyImg,
     orientation: 'landscape' as const,
-  },  {
-    title: 'CPC Medical Coding',
-    issuer: 'AAPC',
-    status: 'Completed',
-    date: '/placeholder.svg',
-    image: yesAiCertImg,
-    orientation: 'landscape' as const,
-  },  {
-    title: 'Medical Coding',
-    issuer: 'AAPC',
-    status: 'Completed',
-    date: '2022',
-    image: '/placeholder.svg',
-    orientation: 'landscape' as const,
-  },
+  }
 ];
 
 const StarRating = ({ rating }: { rating: number }) => {
@@ -359,14 +345,14 @@ const Skills = () => {
             </div>
             
             {/* View All Certificates Button */}
-            <div className="text-center mt-8">
+            {/* <div className="text-center mt-8">
               <Link 
                 to="/certificates" 
                 className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               >
                 View All Certificates
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

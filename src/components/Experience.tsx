@@ -53,7 +53,7 @@ const Experience = () => {
         role: "Head of Talent Acquisition",
         avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "Vuyolwethu brings a strategic mindset and exceptional technical depth to recruitment systems—our efficiency and candidate experience improved dramatically under his guidance.",
-        contact: { email: "faith.ndlovu@capaciti.org.za", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/faith-ndlovu" }
+        contact: { email: "faith.zwane@capaciti.org.za", phone: "+27 82 123 4567", linkedin: "https://linkedin.com/in/faith-ndlovu" }
       },
       current: true
     },
@@ -77,11 +77,11 @@ const Experience = () => {
         "Led development of company's flagship mobile application"
       ],
       reference: {
-        name: "Michael Jacobs",
+        name: "Thokozani Zuma",
         role: "CEO, AppManiaZar",
         avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "Dependable, detail‑oriented, and proactive—he transformed ideas into polished products that clients loved.",
-        contact: { email: "michael.jacobs@example.com", phone: "+27 83 555 1234", linkedin: "https://linkedin.com/in/michael-jacobs" }
+        contact: { email: "thokozani@appmaniazar.co.za", phone: "+27 83 555 1234", linkedin: "https://linkedin.com/in/thokozani-zuma" }
       },
       current: false
     },
@@ -105,11 +105,11 @@ const Experience = () => {
         "Developed comprehensive learning tracking system"
       ],
       reference: {
-        name: "Dr. Lerato Khoza",
+        name: "Sindiswa Xhala",
         role: "Academic Coordinator",
         avatar: '../assets/vuyolwethu-portrait.jpg',
         quote: "His patience and clarity helped students excel while his systems improved how we track learning outcomes.",
-        contact: { email: "lerato.khoza@example.com", phone: "+27 72 987 6543", linkedin: "https://linkedin.com/in/lerato-khoza" }
+        contact: { email: "sxhala@gmail.com", phone: "+27 72 987 6543", linkedin: "https://linkedin.com/in/lerato-khoza" }
       },
       current: true
     }
@@ -313,7 +313,7 @@ const Experience = () => {
           {/* Summary Stats */}
           <div className="mt-16 grid md:grid-cols-4 gap-6 fade-in-up stagger-4">
             <div className="glass-card p-6 rounded-2xl text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">5+</div>
+              <div className="text-3xl font-bold gradient-text mb-2">3+</div>
               <div className="text-sm text-muted-foreground">Years Experience</div>
             </div>
             
@@ -323,7 +323,7 @@ const Experience = () => {
             </div>
             
             <div className="glass-card p-6 rounded-2xl text-center">
-              <div className="text-3xl font-bold gradient-text mb-2">50+</div>
+              <div className="text-3xl font-bold gradient-text mb-2">25+</div>
               <div className="text-sm text-muted-foreground">Projects Completed</div>
             </div>
             
@@ -334,7 +334,7 @@ const Experience = () => {
           </div>
 
           {/* Key Moments Gallery */}
-          <div className="mt-16 fade-in-up">
+          {/* <div className="mt-16 fade-in-up">
             <div className="text-center mb-8">
               <h3 className="text-2xl md:text-3xl font-bold mb-4">Key Moments</h3>
               <p className="text-muted-foreground">A snapshot of meaningful milestones in my professional journey.</p>
@@ -371,7 +371,7 @@ const Experience = () => {
                 </CardContent>
               </Card>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
