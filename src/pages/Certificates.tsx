@@ -14,7 +14,7 @@ import yesAiCertImg from '../assets/yes-ai-cert.PNG';
 const certificates = [
   {
     title: 'BSc Physics (Honours)',
-    issuer: 'University of the Western Cape',
+    issuer: 'Walter Sisulu University',
     status: 'Completed',
     date: '2018',
     description: 'Bachelor of Science degree in Physics with Honours, focusing on theoretical and experimental physics, mathematical modeling, and research methodologies.',
