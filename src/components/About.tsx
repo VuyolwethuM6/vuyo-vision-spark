@@ -44,7 +44,7 @@ const About = () => {
               I am a Junior Full Stack Developer, Systems Architect, and Recruitment Technologist with a passion
                for entrepreneurship and education. 
                I focus on building solutions that transform how people learn, work, and grow across
-               the African continent.
+               the world.
             </p>
           </div>
 
