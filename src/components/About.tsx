@@ -36,7 +36,7 @@ const About = () => {
             </div>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Empowering <span className="gradient-text">Africa</span> through 
+              Empowering <span className="gradient-text">"The World"</span> through 
               <br />Systems & Education
             </h2>
             
@@ -84,7 +84,7 @@ const About = () => {
                 <div className="glass-card p-4 rounded-xl hover-lift">
                   <h4 className="font-semibold text-secondary mb-2">VTS Studio</h4>
                   <p className="text-sm text-muted-foreground">
-                    Developing educational technology platforms for skills development
+                    Developing educational technology platforms for skills development especially in STEM.
                   </p>
                 </div>
                 
