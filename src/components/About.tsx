@@ -36,7 +36,7 @@ const About = () => {
             </div>
             
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Empowering <span className="gradient-text">"The World"</span> through 
+              Empowering <span className="gradient-text">The World</span> through 
               <br />Systems & Education
             </h2>
             
