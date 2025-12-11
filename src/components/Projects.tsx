@@ -34,8 +34,8 @@ const Projects = () => {
       longDescription: "VTS Studio is an innovative EdTech platform designed to bridge the skills gap in African markets. We provide comprehensive learning experiences that combine traditional education with practical, industry-relevant skills training.",
       tech: ["React", "Node.js", "MongoDB", "Video Streaming", "LMS"],
       status: "Development",
-      link: "#",
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop",
+      link: "https://viva-vts.vercel.app/",
+      image: "/src/assets/Viva.png",
       highlights: [
         "Interactive learning modules",
         "Skills assessment tools",
@@ -70,8 +70,26 @@ const Projects = () => {
       longDescription: "GigEasy is revolutionizing the gig economy in Africa by creating a trusted platform where skilled professionals can connect with clients. Our focus is on building long-term relationships and ensuring fair compensation for all parties.",
       tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
       status: "Concept",
-      link: "#",
+      link: "https://play.google.com/store/apps/details?id=io.ionic.zibonelefm1234&pcampaignid=web_share",
       image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
+      highlights: [
+        "Skills-based matching",
+        "Secure payment system",
+        "Rating and review system",
+        "Mobile-optimized platform"
+      ]
+    },
+    {
+      id: 5,
+      title: "Zibonele FM App",
+      category: "platform",
+      icon: Users,
+      description: "Zibonele FM Streaming App is a mobile application developed to extend the reach of Zibonele FM 98.2, a prominent community radio station based in Khayelitsha, South Africa.",
+      longDescription: "The Zibonele FM Streaming App is a mobile application developed to extend the reach of Zibonele FM 98.2, a prominent community radio station based in Khayelitsha, South Africa. The app allows users to stream live radio, view show schedules, and stay updated with station news directly from their smartphones. Built with Ionic React and Firebase, it delivers fast loading times, reliable streaming, and a clean, simple interface. The app was designed to accommodate users in low-data environments, ensuring accessibility for a wider audience. It is available on the Google Play Store under AppManiaZar (Pty) Ltd.",
+      tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
+      status: "Concept",
+      link: "https://play.google.com/store/apps/details?id=io.ionic.zibonelefm1234&pcampaignid=web_share",
+      image: "/src/assets/zibonele.png",
       highlights: [
         "Skills-based matching",
         "Secure payment system",
@@ -182,7 +200,7 @@ const Projects = () => {
                 className={`glass-card p-6 rounded-2xl hover-lift fade-in-up stagger-${index + 1}`}
               >
                 {/* Image: top of card */}
-                {/* <div className="w-full mb-4 overflow-hidden rounded-xl">
+                <div className="w-full mb-4 overflow-hidden rounded-xl">
                   {project.image ? (
                     <img
                       src={project.image}
@@ -195,7 +213,7 @@ const Projects = () => {
                       No image
                     </div>
                   )}
-                </div> */}
+                </div>
 
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center space-x-3">
@@ -288,12 +306,17 @@ const Projects = () => {
                   </Dialog>
 
                   <div className="flex space-x-2">
-                    <Button variant="ghost" size="sm" className="p-2">
+                    {project.link && (
+                      <Button
+                      variant="ghost"
+                      size="sm"
+                      className="p-2"
+                      onClick={() => window.open(project.link, '_blank')}
+                      aria-label={`Visit ${project.title} external link`}
+                      >
                       <ExternalLink className="h-4 w-4" />
-                    </Button>
-                    <Button variant="ghost" size="sm" className="p-2">
-                      <Github className="h-4 w-4" />
-                    </Button>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>
