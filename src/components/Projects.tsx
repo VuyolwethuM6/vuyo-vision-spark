@@ -7,24 +7,24 @@ const Projects = () => {
   const [filter, setFilter] = useState('all');
 
   const projects = [
-    {
-      id: 1,
-      title: "VMH Capital",
-      category: "holding",
-      icon: Building2,
-      description: "Strategic holding company focused on African innovation and technology development",
-      longDescription: "VMH Capital serves as the umbrella organization for multiple tech ventures across Africa. Our focus is on identifying, developing, and scaling innovative solutions that address real African challenges while building sustainable business models.",
-      tech: ["Strategic Planning", "Investment", "Business Development", "African Markets"],
-      status: "Active",
-      link: "#",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop",
-      highlights: [
-        "Multi-venture holding structure",
-        "Focus on African market solutions",
-        "Sustainable business model development",
-        "Strategic investment planning"
-      ]
-    },
+    // {
+    //   id: 1,
+    //   title: "VMH Capital",
+    //   category: "holding",
+    //   icon: Building2,
+    //   description: "Strategic holding company focused on African innovation and technology development",
+    //   longDescription: "VMH Capital serves as the umbrella organization for multiple tech ventures across Africa. Our focus is on identifying, developing, and scaling innovative solutions that address real African challenges while building sustainable business models.",
+    //   tech: ["Strategic Planning", "Investment", "Business Development", "African Markets"],
+    //   status: "Active",
+    //   link: "#",
+    //   image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop",
+    //   highlights: [
+    //     "Multi-venture holding structure",
+    //     "Focus on African market solutions",
+    //     "Sustainable business model development",
+    //     "Strategic investment planning"
+    //   ]
+    // },
     {
       id: 2,
       title: "VTS Studio",
