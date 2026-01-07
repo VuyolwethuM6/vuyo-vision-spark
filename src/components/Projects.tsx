@@ -35,7 +35,7 @@ const Projects = () => {
       tech: ["React", "Node.js", "MongoDB", "Video Streaming", "LMS"],
       status: "Development",
       link: "https://viva-vts.vercel.app/",
-      image: "/src/assets/Viva.png",
+      image: "/Viva.png",
       highlights: [
         "Interactive learning modules",
         "Skills assessment tools",
@@ -53,7 +53,7 @@ const Projects = () => {
       tech: ["Shopify", "React", "Payment Integration", "Inventory Management"],
       status: "Planning",
       link: "#",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+      image: "https://imag.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
       highlights: [
         "Local product sourcing",
         "Mobile-first design",
@@ -71,7 +71,7 @@ const Projects = () => {
       tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
       status: "Concept",
       link: "https://play.google.com/store/apps/details?id=io.ionic.zibonelefm1234&pcampaignid=web_share",
-      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
+      image: "https://imag.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
       highlights: [
         "Skills-based matching",
         "Secure payment system",
@@ -89,7 +89,7 @@ const Projects = () => {
       tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
       status: "Concept",
       link: "https://play.google.com/store/apps/details?id=io.ionic.zibonelefm1234&pcampaignid=web_share",
-      image: "/src/assets/zibonele.png",
+      image: "/zibonele.png",
       highlights: [
         "Skills-based matching",
         "Secure payment system",
