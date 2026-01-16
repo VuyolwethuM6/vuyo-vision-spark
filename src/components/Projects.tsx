@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { ExternalLink, Github, ArrowRight, Building2, GraduationCap, ShoppingCart, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import VivaImage from "@/assets/Viva.png";
+// or relative path
+// import VivaImage from "../assets/Viva.png";
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
@@ -35,7 +38,7 @@ const Projects = () => {
       tech: ["React", "Node.js", "MongoDB", "Video Streaming", "LMS"],
       status: "Development",
       link: "https://viva-vts.vercel.app/",
-      image: "/Viva.png",
+      image: VivaImage,
       highlights: [
         "Interactive learning modules",
         "Skills assessment tools",
