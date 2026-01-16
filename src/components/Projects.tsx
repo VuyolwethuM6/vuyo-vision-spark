@@ -211,7 +211,7 @@ const Projects = () => {
                       src={project.image}
                       alt={`${project.title} image`}
                       loading="lazy"
-                      className="w-full h-44 md:h-36 lg:h-48 object-cover "
+                      className="w-full h-44 md:h-36 lg:h-48 object-cover hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <div className="w-full h-44 md:h-36 lg:h-48 bg-muted/20 flex items-center justify-center text-sm text-muted-foreground">
