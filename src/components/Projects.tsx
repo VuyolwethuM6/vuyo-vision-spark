@@ -3,8 +3,8 @@ import { ExternalLink, Github, ArrowRight, Building2, GraduationCap, ShoppingCar
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import VivaImage from "@/assets/Viva.png";
-// or relative path
-// import VivaImage from "../assets/Viva.png";
+import ZiboneleImage from "@/assets/zibonele.png";
+import VivaStore from "@/assets/vivastore.png";
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
@@ -48,15 +48,15 @@ const Projects = () => {
     },
     {
       id: 3,
-      title: "VM Essentials",
+      title: "Viva Store",
       category: "ecommerce",
       icon: ShoppingCart,
       description: "E-commerce platform specializing in essential products and services",
       longDescription: "VM Essentials is a comprehensive e-commerce solution focused on providing essential products and services to African communities. The platform emphasizes accessibility, affordability, and local sourcing.",
-      tech: ["Shopify", "React", "Payment Integration", "Inventory Management"],
+      tech: ["React", "Payfast", "Payment Integration", "Inventory Management"],
       status: "Planning",
       link: "#",
-      image: "https://imag.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+      image: VivaStore,
       highlights: [
         "Local product sourcing",
         "Mobile-first design",
