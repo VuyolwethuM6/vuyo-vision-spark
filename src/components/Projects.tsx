@@ -5,6 +5,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import VivaImage from "@/assets/Viva.png";
 import ZiboneleImage from "@/assets/zibonele.png";
 import VivaStore from "@/assets/vivastore.png";
+import Tracker from "@/assets/candidate-tracker.png";
+
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
@@ -66,15 +68,15 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "GigEasy",
+      title: "Candidate Tracker",
       category: "platform",
       icon: Users,
       description: "Marketplace platform connecting freelancers with opportunities across Africa",
-      longDescription: "GigEasy is revolutionizing the gig economy in Africa by creating a trusted platform where skilled professionals can connect with clients. Our focus is on building long-term relationships and ensuring fair compensation for all parties.",
+      longDescription: "Candidate Tracker is revolutionizing the gig economy in Africa by creating a trusted platform where skilled professionals can connect with clients. Our focus is on building long-term relationships and ensuring fair compensation for all parties.",
       tech: ["React Native", "Firebase", "Payment Processing", "Geolocation"],
       status: "Concept",
       link: "https://play.google.com/store/apps/details?id=io.ionic.zibonelefm1234&pcampaignid=web_share",
-      image: "https://imag.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
+      image: Tracker,
       highlights: [
         "Skills-based matching",
         "Secure payment system",
