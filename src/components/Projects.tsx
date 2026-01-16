@@ -68,7 +68,7 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "Candidate Tracker",
+      title: "CAPACITI Candidate Tracker",
       category: "platform",
       icon: Users,
       description: "Marketplace platform connecting freelancers with opportunities across Africa",
